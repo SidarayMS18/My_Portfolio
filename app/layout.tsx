@@ -22,7 +22,7 @@ const display = Orbitron({
 export const metadata: Metadata = {
   title: 'Sidaray M S | AI/ML & Systems Engineer',
   description:
-    'Software engineering, AI and machine learning, and full-stack projects by Sidaray M S, RV University, Bengaluru.',
+    'Portfolio of Sidaray Mallappa Sarawad (Sidaray M S), final-year B.Tech AI & ML student at RV University, Bengaluru: agentic AI, RAG, deep learning, and full-stack projects.',
 };
 
 export default function RootLayout({

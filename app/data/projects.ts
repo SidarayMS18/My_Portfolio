@@ -22,6 +22,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 'repopilot',
+    githubUrl: 'https://github.com/SidarayMS18/RepoPilot',
     name: 'RepoPilot',
     title:
       'RepoPilot: Human-in-the-Loop Agentic Software Engineering Assistant',
@@ -30,30 +31,39 @@ export const projects: Project[] = [
     mentor: 'Prof. Hariprasad',
     accent: '#ffc978',
     summary:
-      'A stateful coding assistant that navigates repositories and proposes changes with developer review built in.',
+      'An agentic coding assistant that navigates, analyzes, and safely modifies complex codebases, with a developer reviewing every diff.',
     problem:
-      'Give a coding agent precise repository context while keeping developers in control of proposed changes.',
+      'Give a coding agent precise repository context while keeping developers in control of proposed changes and protecting the host machine.',
     architecture:
-      'Tree-sitter extracts structural context from source code. BM25 lexical search and vector retrieval supply relevant context to LangGraph workflows. FastAPI serves a React 19 interface, with PostgreSQL/SQLite checkpointing to preserve workflow state.',
+      'Tree-sitter AST parsing and dependency-graph retrieval run alongside hybrid search that fuses BM25 lexical indexing with semantic vector embeddings to extract exact structural code context. Stateful LangGraph workflows with durable PostgreSQL/SQLite checkpointing run on a FastAPI backend with a React 19 front end, and LLMs are accessed through Groq.',
     innovation:
-      'Human-in-the-loop interrupt gates pause execution for review of generated diffs. Proposed patches are tested inside isolated Docker sandboxes before they can affect the host codebase.',
+      'A 3-agent consensus coder with abstention declines to patch when the agents disagree, and a reproduction-test loop checks each fix against the failing case. Human-in-the-loop interrupt gates pause execution so a developer reviews every generated diff, and patches are tested in a 6-layer isolated Docker sandbox with prompt-injection defenses.',
     outcome:
-      'Combines repository understanding, durable agent state, developer approval, and isolated patch testing in one engineering workflow. Built in a team of four.',
+      'Combines repository understanding, multi-agent consensus, durable agent state, developer approval, and isolated patch testing in one workflow. Documented in an IEEE-style research paper. Built in a team of four.',
     skills: [
       'LangGraph',
+      'Multi-Agent Systems',
       'Tree-sitter',
-      'BM25 + Vector Retrieval',
+      'Hybrid Retrieval',
       'FastAPI',
       'React 19',
       'PostgreSQL',
+      'Redis',
+      'Pydantic',
       'Docker Sandbox',
     ],
     flow: [
       'Parse AST',
-      'Retrieve context',
-      'Generate diff',
+      'Hybrid retrieval',
+      '3-agent consensus',
+      'Reproduction test',
       'Human review',
       'Sandbox tests',
+    ],
+    metrics: [
+      ['3', 'Consensus agents'],
+      ['6-layer', 'Docker sandbox'],
+      ['IEEE', 'Style paper'],
     ],
   },
   {
@@ -81,6 +91,8 @@ export const projects: Project[] = [
       'EfficientNet-B0',
       '8-Head Self-Attention',
       'Flask REST API',
+      'Computer Vision',
+      'Model Deployment',
       'Python',
     ],
     flow: [
@@ -98,22 +110,28 @@ export const projects: Project[] = [
   },
   {
     id: 'documind',
+    githubUrl: 'https://github.com/SidarayMS18/DocuMind',
     name: 'DocuMind',
-    title: 'DocuMind: AI Document Intelligence Platform',
+    title: 'DocuMind: AI Document Assistant',
     category: 'DOCUMENT INTELLIGENCE · FULL STACK',
     date: 'Feb – May 2026',
     mentor: 'Prof. Ashwini Kumar Mathur',
     accent: '#80deff',
     summary:
-      'A secure document intelligence platform for hybrid retrieval and natural-language document generation.',
+      'A full-stack RAG platform: upload PDFs, ask questions in natural language, and get both answers and finished documents.',
     problem:
       'Help users find information across documents and turn natural-language requests into useful outputs.',
     architecture:
-      'PDF ingestion extracts text and creates local vector embeddings. FAISS semantic search and BM25 lexical search provide context to LangChain and Azure OpenAI. A React interface connects users to retrieval and document generation workflows.',
+      'PDF ingestion extracts text and builds local vector embeddings. Hybrid search combines FAISS semantic similarity with BM25 keyword matching, and retrieval-augmented generation with LangChain and Azure OpenAI produces answers from the retrieved content. A React.js front end connects users to retrieval and document generation workflows.',
     innovation:
-      'Combines hybrid retrieval with customizable output templates for PDF, PowerPoint, and Excel generation. AES-256 encryption and monitoring support secure document handling.',
+      'Combines hybrid retrieval with customizable output templates for PDF, PowerPoint, and Excel generation. AES-256 encryption and comprehensive monitoring support secure, reliable document handling.',
     outcome:
-      'Generates PDF, PPTX, and XLSX files from natural-language requests and connects document search to an accessible, deployed application.',
+      'Generates PDF, PPTX, and XLSX files from natural-language requests. Shipped as a live deployment accessible to users.',
+    metrics: [
+      ['3', 'Output formats'],
+      ['AES-256', 'Encryption'],
+      ['Live', 'Deployment'],
+    ],
     skills: [
       'Azure OpenAI',
       'LangChain',
@@ -160,31 +178,38 @@ export const projects: Project[] = [
 
 export const competencies = [
   'Python',
-  'PyTorch',
+  'Machine Learning',
   'Deep Learning',
+  'PyTorch',
+  'Computer Vision',
+  'NLP',
   'RAG',
-  'LangChain',
+  'GenAI',
+  'Agentic AI',
   'LangGraph',
   'FastAPI',
-  'FAISS',
   'Docker',
 ];
 export const skillCategories = [
   {
-    title: 'Core ML & Vision',
+    title: 'AI, ML & Agents',
     items: [
       'Python',
+      'Machine Learning',
+      'Deep Learning',
       'PyTorch',
-      'EfficientNet',
-      'Self-Attention',
       'Computer Vision',
+      'NLP',
       'RAG',
+      'GenAI',
+      'LLM Integration',
+      'Agentic AI',
+      'Multi-Agent Systems',
       'LangChain',
       'LangGraph',
-      'Deep Learning',
       'Azure OpenAI',
       'EfficientNet-B0',
-      '8-Head Self-Attention',
+      'Self-Attention',
     ],
   },
   {
@@ -192,31 +217,101 @@ export const skillCategories = [
     items: [
       'FastAPI',
       'Flask',
+      'REST APIs',
+      'SQL',
       'PostgreSQL',
+      'SQLite',
       'Redis',
       'FAISS',
       'BM25 Search',
-      'Docker',
-      'REST APIs',
+      'Vector Embeddings',
+      'Hybrid Retrieval',
       'Tree-sitter',
-      'Vector Retrieval',
-      'AES-256 Encryption',
-      'SQLite',
       'Pydantic',
+      'Docker',
+      'AES-256 Encryption',
     ],
   },
   {
-    title: 'Frontend & Embedded',
+    title: 'Frontend, Embedded & Foundations',
     items: [
       'React.js',
+      'React 19',
       'Vite',
       'Tailwind CSS',
-      'Embedded C++',
-      'Sensor Integration',
-      'React 19',
+      'Data Structures & Algorithms',
+      'Problem Solving',
       'Arduino Uno',
-      'Servo Motors',
+      'Embedded C++',
       'Sensor Processing',
+      'Servo Motors',
     ],
+  },
+];
+
+export const achievements = [
+  'Authored an IEEE-style research paper on RepoPilot, a human-in-the-loop agentic software engineering assistant.',
+  'Achieved 95.0% test accuracy and 0.9869 ROC-AUC with a hybrid EfficientNet-B0 and self-attention deepfake classifier trained on 100,000+ images.',
+  'Shipped DocuMind, a full-stack RAG platform with AES-256 encryption, as a live deployment.',
+  'Built working prototypes at Smart India Hackathon (SIH) 2025 and the HCL Hackathon.',
+];
+
+export interface Certification {
+  name: string;
+  provider: string;
+  date: string;
+  note: string;
+  skills: string[];
+  verifyUrl?: string;
+}
+
+export const certifications: Certification[] = [
+  {
+    name: 'Agentic AI',
+    provider: 'DeepLearning.AI',
+    date: 'Mar 2026',
+    note: 'Andrew Ng’s intermediate course (about 10 hours). Supports hands-on work building agentic systems such as RepoPilot.',
+    skills: ['Agentic AI', 'AI Agents', 'LLM Agents'],
+  },
+  {
+    name: 'Unity Essentials',
+    provider: 'Unity Technologies',
+    date: 'Aug 2026',
+    note: 'Unity Editor fundamentals and real-time 3D.',
+    skills: ['Unity', 'Unity Editor', 'Real-Time 3D'],
+    verifyUrl:
+      'https://www.credly.com/badges/205a7bc7-5bef-45b2-a203-23795119c43d/public_url',
+  },
+  {
+    name: 'Network Security',
+    provider: 'IBM SkillsBuild',
+    date: 'Jan 2026',
+    note: 'Securing networks and protecting data in transit.',
+    skills: ['Network Security', 'Networking Fundamentals', 'Cybersecurity'],
+  },
+  {
+    name: 'Getting Started with Cisco Packet Tracer',
+    provider: 'Cisco Networking Academy',
+    date: 'Jan 2026',
+    note: 'Building and simulating network topologies in Packet Tracer.',
+    skills: ['Cisco Packet Tracer', 'Network Simulation'],
+  },
+  {
+    name: 'Big Data Foundations (Level 1 & 2)',
+    provider: 'IBM',
+    date: 'Feb 2025',
+    note: 'IBM skill badges for big data concepts and data processing.',
+    skills: ['Big Data', 'Data Processing'],
+    verifyUrl:
+      'https://www.credly.com/badges/78d8b463-d53d-4ba5-9d54-860b01714cec/public_url',
+  },
+  {
+    name: 'Hadoop Foundations (Level 1)',
+    provider: 'IBM',
+    date: 'Feb 2025',
+    note: 'IBM skill badge for the Hadoop ecosystem.',
+    skills: ['Hadoop', 'Big Data'],
+    verifyUrl:
+      'https://www.credly.com/badges/ae01510f-bd02-4e23-b8d5-26a7056a00fc/public_url',
   },
 ];

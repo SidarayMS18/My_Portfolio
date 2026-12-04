@@ -15,7 +15,14 @@ import { ProjectGallery } from './components/project-gallery';
 import { Skills } from './components/skills';
 import { competencies, projects } from './data/projects';
 import { openProject } from './project-events';
-import { About, Contact, Education, RoleDetails } from './content';
+import {
+  About,
+  Achievements,
+  Certifications,
+  Contact,
+  Education,
+  RoleDetails,
+} from './content';
 import Space from './space';
 import {
   Sheet,
@@ -104,7 +111,7 @@ export default function Home() {
         <section className="hero" id="home">
           <div className="hero-copy">
             <div className="availability">
-              <span /> EXPLORING SDE · AI/ML · FULL-STACK ROLES
+              <span /> OPEN TO FULL-TIME AI/ML · SOFTWARE ENGINEER ROLES
             </div>
             <h1 className="systems-name">
               Sidaray <em>M S</em>
@@ -114,9 +121,10 @@ export default function Home() {
               Deep Learning, RAG Pipelines &amp; Full-Stack Systems
             </p>
             <p className="systems-bio">
-              B.Tech Computer Science at RV University, specializing in AI/ML. I
-              build intelligent software from model architecture to secure,
-              usable applications.
+              Final-year B.Tech (AI &amp; ML) student at RV University. I
+              design, train, and ship AI systems end to end: an agentic
+              code-fixing assistant, a live hybrid-search RAG platform, and a
+              deepfake detector with 95% accuracy served as an API.
             </p>
             <div className="hero-actions">
               <a
@@ -235,6 +243,28 @@ export default function Home() {
             <Education />
           </Panel>
           <Panel
+            title="Achievements"
+            description="Research, results, and shipped work."
+            label={
+              <>
+                Achievements <ArrowUpRight size={15} />
+              </>
+            }
+          >
+            <Achievements />
+          </Panel>
+          <Panel
+            title="Certifications"
+            description="Courses and verified skill badges."
+            label={
+              <>
+                Certifications <ArrowUpRight size={15} />
+              </>
+            }
+          >
+            <Certifications />
+          </Panel>
+          <Panel
             title="Let’s build something."
             description="Connect with Sidaray."
             label={
@@ -255,6 +285,13 @@ export default function Home() {
               rel="noopener noreferrer"
             >
               GitHub <ArrowUpRight size={14} />
+            </a>
+            <a
+              href="https://leetcode.com/u/SidarayMS18/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LeetCode <ArrowUpRight size={14} />
             </a>
             <a
               href="https://www.linkedin.com/in/sidaraymsarawad18"
