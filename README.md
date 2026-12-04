@@ -31,9 +31,9 @@ Card and title use matching `layoutId` values within a `LayoutGroup`. The case-s
 
 ## Resume and links
 
-`public/Sidaray_Sarawad_Resume.pdf` is copied from the user's local `resume_sidaray.pdf`, which includes RepoPilot. Replace that file with a revised PDF without changing the download URL. The source PDF remains unmodified; academic grades are excluded from the website's education sections.
+The Download Resume button serves `public/Sidaray_Resume_.pdf`. Replace that file with a revised PDF without changing its name, or update the `href` in `app/page.tsx`. Education sections show CGPA and percentages from the resume.
 
-The user's GitHub profile is linked in the footer. The public `DeepfakeImageDetector` repository is linked to Synthetic Image Detection. Other repository and demo/video actions remain disabled and visibly marked “Not linked” until verified destinations are supplied. Set `githubUrl` and `demoUrl` in the relevant project record; never substitute the profile for an individual repository.
+The user's GitHub and LeetCode profiles are linked in the footer and contact panel. RepoPilot, DocuMind, and Synthetic Image Detection link to their public repositories. Other repository and demo/video actions remain disabled and visibly marked “Not linked” until verified destinations are supplied. Set `githubUrl` and `demoUrl` in the relevant project record; never substitute the profile for an individual repository.
 
 ## Validation and release
 
