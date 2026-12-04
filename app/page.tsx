@@ -129,8 +129,8 @@ export default function Home() {
             <div className="hero-actions">
               <a
                 className="resume-button"
-                href="/Sidaray_Sarawad_Resume.pdf"
-                download="Sidaray_Sarawad_Resume.pdf"
+                href="/Sidaray_Resume_.pdf"
+                download="Sidaray_Resume_.pdf"
               >
                 Download Resume <ArrowUpRight size={17} />
               </a>
