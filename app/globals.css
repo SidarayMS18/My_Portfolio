@@ -1920,7 +1920,11 @@ footer {
     gap: 12px;
   }
   footer {
-    background: #03080b99;
+    background: none;
+    text-shadow: 0 1px 6px #000;
+  }
+  .quick-nav {
+    flex-wrap: wrap;
   }
 }
 /* Systems portfolio and shared-element case studies. */
@@ -2203,9 +2207,9 @@ footer {
   margin-top: 25px;
 }
 .systems-portfolio .topbar {
-  background: linear-gradient(180deg, #050b1440, transparent);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, #050b1473, #050b1426);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 @media (max-width: 720px) {
   .systems-portfolio .hero {
@@ -2359,6 +2363,12 @@ footer {
   }
   .systems-portfolio .hero {
     padding-bottom: 160px;
+  }
+  .systems-portfolio .systems-bio,
+  .systems-portfolio .systems-summary {
+    text-shadow:
+      0 1px 3px #000,
+      0 2px 14px #000d;
   }
   .scene-project-nav {
     padding-top: 0;
