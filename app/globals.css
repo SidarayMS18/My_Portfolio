@@ -2203,7 +2203,9 @@ footer {
   margin-top: 25px;
 }
 .systems-portfolio .topbar {
-  background: linear-gradient(180deg, #050b14f0, #050b1455);
+  background: linear-gradient(180deg, #050b1440, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 @media (max-width: 720px) {
   .systems-portfolio .hero {
@@ -2269,7 +2271,10 @@ footer {
 }
 .systems-portfolio .hero-copy {
   max-width: 66%;
-  background: radial-gradient(ellipse at 20% 40%, #030911a6, transparent 76%);
+  background: radial-gradient(ellipse at 20% 40%, #03091140, transparent 76%);
+}
+.systems-portfolio .availability {
+  text-shadow: 0 1px 8px #000c;
 }
 .systems-portfolio .systems-name {
   font-size: clamp(42px, 5.7vw, 86px);
@@ -2347,7 +2352,7 @@ footer {
 @media (max-width: 720px) {
   .systems-portfolio .hero-copy {
     max-width: 100%;
-    background: radial-gradient(ellipse at 25% 30%, #03091199, transparent 80%);
+    background: radial-gradient(ellipse at 25% 30%, #03091133, transparent 80%);
   }
   .systems-portfolio .ambient {
     background: linear-gradient(90deg, #03091022, transparent);
